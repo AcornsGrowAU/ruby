@@ -26,7 +26,7 @@ gpgkey=file:///etc/pki/rpm-gpg/PGDG-RPM-GPG-KEY-RHEL
 EOF
 
 # AppStream ships postgresql18 too since Rocky 10.3; keep PGDG the only source, also for images built on this one
-RUN sed -i '/^\[appstream\]$/a excludepkgs=postgresql*' /etc/yum.repos.d/rocky.repo
+RUN sed -i "/^\[appstream\]\$/a excludepkgs=postgresql${POSTGRES_VERSION}*" /etc/yum.repos.d/rocky.repo
 
 RUN if [ "${RUBY_VERSION}" = 3.3 ]; then ruby_pkg=ruby; else ruby_pkg="ruby${RUBY_VERSION}"; fi && \
     curl -o /etc/pki/rpm-gpg/PGDG-RPM-GPG-KEY-RHEL https://download.postgresql.org/pub/repos/yum/keys/PGDG-RPM-GPG-KEY-RHEL && \
